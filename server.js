@@ -41,7 +41,9 @@ app.get("/max", (req, res) => {
     .split(",")
     .filter(Boolean)
     .map(Number);
-  res.json({ max: max(nums) });
+  const result = max(nums);
+  track("max_computed", { count: nums.length });
+  res.json({ max: result });
 });
 
 if (require.main === module) {
