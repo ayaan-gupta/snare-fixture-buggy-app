@@ -11,37 +11,59 @@ const app = express();
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/sum", (req, res) => {
-  const nums = String(req.query.nums || "")
-    .split(",")
-    .filter(Boolean)
-    .map(Number);
-  const result = sum(nums);
-  track("sum_computed", { count: nums.length });
-  res.json({ sum: result });
+  try {
+    const nums = String(req.query.nums || "")
+      .split(",")
+      .filter(Boolean)
+      .map(Number);
+    const result = sum(nums);
+    track("sum_computed", { count: nums.length });
+    res.json({ sum: result });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
 });
 
 app.get("/average", (req, res) => {
-  const nums = String(req.query.nums || "")
-    .split(",")
-    .filter(Boolean)
-    .map(Number);
-  res.json({ average: average(nums) });
+  try {
+    const nums = String(req.query.nums || "")
+      .split(",")
+      .filter(Boolean)
+      .map(Number);
+    const result = average(nums);
+    track("average_computed", { count: nums.length });
+    res.json({ average: result });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
 });
 
 app.get("/double", (req, res) => {
-  const nums = String(req.query.nums || "")
-    .split(",")
-    .filter(Boolean)
-    .map(Number);
-  res.json({ doubled: double(nums) });
+  try {
+    const nums = String(req.query.nums || "")
+      .split(",")
+      .filter(Boolean)
+      .map(Number);
+    const result = double(nums);
+    track("double_computed", { count: nums.length });
+    res.json({ doubled: result });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
 });
 
 app.get("/max", (req, res) => {
-  const nums = String(req.query.nums || "")
-    .split(",")
-    .filter(Boolean)
-    .map(Number);
-  res.json({ max: max(nums) });
+  try {
+    const nums = String(req.query.nums || "")
+      .split(",")
+      .filter(Boolean)
+      .map(Number);
+    const result = max(nums);
+    track("max_computed", { count: nums.length });
+    res.json({ max: result });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
 });
 
 if (require.main === module) {
