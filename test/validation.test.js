@@ -35,6 +35,26 @@ test("max rejects non-numeric input with a clear message", () => {
 // crash — this is what a customer actually observes, and it's the reported
 // symptom. Boots the real app as a subprocess, same as the app is actually
 // run in production (no supertest/mocking).
+test("GET /sum parses repeated numeric query values", async () => {
+  const { app } = require("../server");
+  const server = app.listen(0);
+
+  try {
+    const port = server.address().port;
+    const result = await new Promise((resolve, reject) => {
+      http.get(`http://localhost:${port}/sum?nums=1&nums=2`, (res) => {
+        let body = "";
+        res.setEncoding("utf8");
+        res.on("data", (chunk) => (body += chunk));
+        res.on("end", () => resolve({ status: res.statusCode, body }));
+      }).on("error", reject);
+    });
+    assert.deepStrictEqual(result, { status: 200, body: '{"sum":3}' });
+  } finally {
+    server.close();
+  }
+});
+
 test("GET /sum with invalid input returns 400, not a crash", async () => {
   const port = 3999;
   const child = spawn("node", ["server.js"], {
