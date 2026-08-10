@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cart</title>
+</head>
+<body>
+<h1>Cart</h1>
+<p>Widget, $12.50 each</p>
+<label>Quantity <input id="qty" value="1"></label>
+<button id="add">Add to cart</button>
+<p>Order total: <span id="total">$0.00</span></p>
+<script>
+var UNIT_PRICE = 12.5;
+document.getElementById("add").addEventListener("click", function () {
+  var qty = parseInt(document.getElementById("qty").value, 10);
+  var total = qty + UNIT_PRICE;
+  document.getElementById("total").textContent = "$" + total.toFixed(2);
+});
+</script>
+</body>
+</html>
