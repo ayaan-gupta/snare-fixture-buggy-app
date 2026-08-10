@@ -14,7 +14,7 @@
 var UNIT_PRICE = 12.5;
 document.getElementById("add").addEventListener("click", function () {
   var qty = parseInt(document.getElementById("qty").value, 10);
-  var total = qty + UNIT_PRICE;
+  var total = qty * UNIT_PRICE;
   document.getElementById("total").textContent = "$" + total.toFixed(2);
 });
 </script>
